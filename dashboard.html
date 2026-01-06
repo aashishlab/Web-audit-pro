@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Audit Pro - Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <style>
+    /* Additional styles for dynamic content */
+    .badge-error { background: #fee; color: #c00; }
+    .badge-warning { background: #ffc; color: #960; }
+    .badge-success { background: #efe; color: #060; }
+    .badge-neutral { background: #eee; color: #666; }
+    
+    .issue-none { background: #efe; color: #060; }
+    .issue-warning { background: #ffc; color: #960; }
+    .issue-error { background: #fee; color: #c00; }
+    
+    .url-cell { max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor"/>
+          <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2"/>
+          <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="brand-name">Web Audit Pro</span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link active">Overview</a>
+        <a href="ai-insights.html" class="nav-link">
+            AI Insights
+        </a>
+        <a href="issue.html" class="nav-link">Issues</a>
+        
+      </div>
+      <div class="nav-actions">
+        <button class="btn-secondary" id="exportCsvBtn">Export CSV</button>
+        <button class="btn-primary" id="exportJsonBtn">Export JSON</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-content">
+        <h1 class="page-title">Site Audit</h1>
+        <p class="page-subtitle" id="siteTitle">Monitor and optimize your website performance with comprehensive auditing</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-outline">Run New Audit</button>
+      </div>
+    </header>
+
+    <!-- Dashboard Grid -->
+    <div class="dashboard-grid">
+      <!-- Site Health Card -->
+      <div class="card card-health">
+        <div class="card-header">
+          <h3 class="card-title">Site Health</h3>
+          <span class="info-icon">ⓘ</span>
+        </div>
+        <div class="card-body">
+          <div class="health-score">
+            <div class="score-ring">
+              <svg class="score-circle" width="140" height="140">
+                <circle cx="70" cy="70" r="60" class="score-bg"/>
+                <circle cx="70" cy="70" r="60" class="score-fill" style="stroke-dasharray: 377; stroke-dashoffset: 61;"/>
+              </svg>
+              <div class="score-value">
+                <span class="score-number" id="siteHealthScore">0</span>
+                <span class="score-percent">%</span>
+              </div>
+            </div>
+          </div>
+          <div class="health-meta">
+            <div class="meta-item">
+              <span class="meta-label">Last Audit</span>
+              <span class="meta-value" id="lastAuditTime">Never</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Total Issues</span>
+              <span class="meta-value" id="totalIssuesCount">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pages Overview Card -->
+      <div class="card card-pages">
+        <div class="card-header">
+          <h3 class="card-title">Pages Overview</h3>
+        </div>
+        <div class="card-body">
+          <div class="stat-row">
+            <div class="stat-item">
+              <span class="stat-label">Total Pages</span>
+              <span class="stat-value" id="totalPages">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Crawled</span>
+              <span class="stat-value stat-success" id="crawledPages">0</span>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-item">
+              <span class="stat-label">Warnings</span>
+              <span class="stat-value stat-warning" id="warningsCount">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Errors</span>
+              <span class="stat-value stat-error" id="errorsCount">0</span>
+            </div>
+          </div>
+          <div class="progress-section">
+            <div class="progress-label">
+              <span>Audit Complete</span>
+              <span>100%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Breakdown Card -->
+      <div class="card card-status">
+        <div class="card-header">
+          <h3 class="card-title">Status Breakdown</h3>
+        </div>
+        <div class="card-body">
+          <div class="status-item">
+            <div class="status-info">
+              <span class="status-dot status-good"></span>
+              <span class="status-label">Good</span>
+            </div>
+            <span class="status-count">0</span>
+          </div>
+          <div class="status-item">
+            <div class="status-info">
+              <span class="status-dot status-warning"></span>
+              <span class="status-label">Needs Attention</span>
+            </div>
+            <span class="status-count">0</span>
+          </div>
+          <div class="status-item">
+            <div class="status-info">
+              <span class="status-dot status-critical"></span>
+              <span class="status-label">Critical</span>
+            </div>
+            <span class="status-count">0</span>
+          </div>
+          <div class="status-chart">
+            <div class="chart-bar chart-good" style="width: 0%;"></div>
+            <div class="chart-bar chart-warning" style="width: 0%;"></div>
+            <div class="chart-bar chart-critical" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security & Performance Card -->
+      <div class="card card-security">
+        <div class="card-header">
+          <h3 class="card-title">Security & Performance</h3>
+        </div>
+        <div class="card-body">
+          <div class="security-item">
+            <div class="security-info">
+              <span class="security-icon">🔒</span>
+              <span class="security-label">HTTPS Status</span>
+            </div>
+            <span class="badge badge-neutral" id="httpsStatus">Unknown</span>
+          </div>
+          <div class="security-item">
+            <div class="security-info">
+              <span class="security-icon">🤖</span>
+              <span class="security-label">Robots.txt</span>
+            </div>
+            <span class="badge badge-neutral">Unknown</span>
+          </div>
+          <div class="security-item">
+            <div class="security-info">
+              <span class="security-icon">🗺️</span>
+              <span class="security-label">Sitemap</span>
+            </div>
+            <span class="badge badge-neutral">Unknown</span>
+          </div>
+          <div class="security-item">
+            <div class="security-info">
+              <span class="security-icon">⚡</span>
+              <span class="security-label">Avg Load Time</span>
+            </div>
+            <span class="badge badge-neutral">N/A</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pages Table Section -->
+    <section class="table-section">
+      <div class="section-header">
+        <h2 class="section-title">Audit Results</h2>
+        <button class="btn-text">View Details →</button>
+      </div>
+      <div class="card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>URL / Issue Description</th>
+              <th>Status</th>
+              <th>Load Time</th>
+              <th>Issue Count</th>
+              <th>Last Checked</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="5" style="text-align: center; padding: 40px;">
+                No audit data available. Run an audit from the extension popup.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Performance Chart Section -->
+    <section class="chart-section">
+      <div class="section-header">
+        <h2 class="section-title">Performance Trend</h2>
+        <div class="chart-filters">
+          <button class="filter-btn">Last 5</button>
+          <button class="filter-btn active">Last 10</button>
+          <button class="filter-btn">All</button>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-placeholder">
+          <svg width="100%" height="200" class="chart-svg" viewBox="0 0 800 200" preserveAspectRatio="none">
+            <polyline points="0,150 800,150" fill="none" stroke="#10b981" stroke-width="2"/>
+            <defs>
+              <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.6" />
+                <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="chart-label">Site Health Score Over Time</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
